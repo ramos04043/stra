@@ -3,7 +3,7 @@ import { Hero } from "@/components/Hero";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { ExternalLink } from "lucide-react";
-import founderPhoto from "@/assets/founder-photo.avif";
+import founderPhoto from "@/assets/raj.webp";
 
 const Founder = () => {
   return (
@@ -32,7 +32,7 @@ const Founder = () => {
                   <img 
                     src={founderPhoto} 
                     alt="Raja Thirupathi Selvaraj (Sethira) - Founder of STRA Technologies"
-                    className="w-full h-auto object-contain"
+                    className="w-full h-auto object-contain max-h-[500px] mx-auto"
                   />
                 </div>
               </div>

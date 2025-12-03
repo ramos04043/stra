@@ -5,6 +5,7 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Brain, Rocket, Users } from "lucide-react";
 import { Link } from "react-router-dom";
+import { useState, useEffect, useRef } from "react";
 
 const Home = () => {
   return (
@@ -217,17 +218,14 @@ const Home = () => {
             <div className="max-w-5xl mx-auto">
               <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
                 <div>
-                  <div className="text-5xl font-bold text-accent mb-2">2020s</div>
+                  <div className="text-5xl font-bold text-accent mb-2">2020</div>
                   <p className="text-muted-foreground">Founded in Chennai</p>
                 </div>
                 <div>
-                  <div className="text-5xl font-bold text-accent mb-2">2</div>
+                  <div className="text-5xl font-bold text-accent mb-2">3</div>
                   <p className="text-muted-foreground">Innovative Products</p>
                 </div>
-                <div>
-                  <div className="text-5xl font-bold text-accent mb-2">100%</div>
-                  <p className="text-muted-foreground">AI-First Approach</p>
-                </div>
+                <AnimatedPercentage />
               </div>
             </div>
           </div>
@@ -251,16 +249,72 @@ const Home = () => {
                   </Button>
                 </Link>
                 <Link to="/contact">
-                  <Button size="lg" variant="outline" className="border-primary-foreground text-primary-foreground hover:bg-primary-foreground/10">
+                  <Button size="lg" variant="ghost" className="text-primary-foreground hover:bg-primary-foreground/10 border border-primary-foreground">
                     Get in Touch
                   </Button>
                 </Link>
+
               </div>
             </Card>
           </div>
         </section>
       </main>
     </>
+  );
+};
+
+const AnimatedPercentage = () => {
+  const [count, setCount] = useState(0);
+  const [isVisible, setIsVisible] = useState(false);
+  const elementRef = useRef(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !isVisible) {
+          setIsVisible(true);
+        }
+      },
+      { threshold: 0.5 }
+    );
+
+    if (elementRef.current) {
+      observer.observe(elementRef.current);
+    }
+
+    return () => {
+      if (elementRef.current) {
+        observer.unobserve(elementRef.current);
+      }
+    };
+  }, [isVisible]);
+
+  useEffect(() => {
+    let startTime: number | null = null;
+    const duration = 2000; // 2 seconds
+
+    const animateCount = (timestamp: number) => {
+      if (!startTime) startTime = timestamp;
+      const progress = timestamp - startTime;
+      const percentage = Math.min(progress / duration, 1);
+      
+      setCount(Math.floor(percentage * 100));
+      
+      if (percentage < 1) {
+        requestAnimationFrame(animateCount);
+      }
+    };
+
+    if (isVisible) {
+      requestAnimationFrame(animateCount);
+    }
+  }, [isVisible]);
+
+  return (
+    <div ref={elementRef}>
+      <div className="text-5xl font-bold text-accent mb-2">{count}%</div>
+      <p className="text-muted-foreground">AI-First Approach</p>
+    </div>
   );
 };
 
